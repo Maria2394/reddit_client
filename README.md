@@ -4,7 +4,7 @@ This project originally was supposed to be done using Reddit's API, but given th
 
 ## Technologies
 
--Node.js version 24.20.0
+    -Node.js version 24.20.0
 
     -React 19.3.1
 
