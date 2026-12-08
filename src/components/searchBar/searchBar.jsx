@@ -9,7 +9,12 @@ export const SearchBar = ({ setResults, setSelectedResult }) => {
      const handleChange = (value) => {
         setInput(value);
         setSelectedResult(null);
-        fetchData(value);
+        
+         const trimmedValue = value.trim();
+
+        if (trimmedValue) {
+            fetchData(trimmedValue);
+        };
     };
      const fetchData = (value) => {
         fetch(`https://dishdirectory.com/api/v1/listings?q=${encodeURIComponent(value)}`)

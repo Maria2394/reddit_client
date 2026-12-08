@@ -7,7 +7,9 @@ export const SearchResult = ({ result }) => {
                 <h2>{result.name}</h2>
                 <div>City: {result.city}</div>
                 <div>Country: {result.country}</div>
-                <div>Category: {result.categories.map(category => category.name).join(", ")}</div>             
+                <div>
+                    Category: {result.categories?.map(category => category.name).join(", ") ?? ""}
+                </div>             
            </div>
       
 };
