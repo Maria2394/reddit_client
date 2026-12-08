@@ -6,7 +6,7 @@ import {SearchResult} from "../searchResult/searchResult"
 export const SearchResultList = ({ results }) => {
 
     return (
-        <div className="results-list">
+        <div className="resultsList">
             {results.map((result) => (
                 <div key={result.id}>
                     {result.name}

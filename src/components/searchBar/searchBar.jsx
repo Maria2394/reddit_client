@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
-import { FaSearch } from "react-icons/fa"
 import "./searchBar.css"
+import SearchIcon from '@mui/icons-material/Search';
 
 export const SearchBar = ({ setResults }) => {
     const [input, setInput] = useState("")
@@ -9,7 +9,7 @@ export const SearchBar = ({ setResults }) => {
     const fetchData = async (value) => {
         try {
             const response = await fetch(
-                "https://jsonplaceholder.typicode.com/users"
+                "https://dishdirectory.com/api/v1/listings"
             );
 
             console.log("Response status:", response.status);
@@ -39,13 +39,16 @@ export const SearchBar = ({ setResults }) => {
     };
 
     return (
-        <div className="input-wrapper">
-            <FaSearch id="search-icon" />
+        <div className="inputWrapper">
             <input
                 placeholder="Type to search..."
                 value={input}
                 onChange={(e) => handleChange(e.target.value)}
             />
+            <div className="searchIcon">
+                <SearchIcon />
+            </div>
+            
         </div>
     )
 }
