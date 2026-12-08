@@ -2,42 +2,25 @@ import React, { useState } from 'react'
 import "./searchBar.css"
 import SearchIcon from '@mui/icons-material/Search';
 
-export const SearchBar = ({ setResults }) => {
+
+export const SearchBar = ({ setResults, setSelectedResult }) => {
     const [input, setInput] = useState("")
-
-     
-    const fetchData = async (value) => {
-        try {
-            const response = await fetch(
-                "https://dishdirectory.com/api/v1/listings"
-            );
-
-            console.log("Response status:", response.status);
-
-            const json = await response.json();
-
-            console.log("Users received:", json);
-
-            const results = json.filter((user) =>
-                user.name.toLowerCase().includes(value.toLowerCase())
-            );
-
-            console.log("Matching users:", results);
-
-            setResults(results);
-
-        } catch (error) {
-            console.error("Error:", error);
-        }
-    };
    
-
-    // Function that calls the API
-    const handleChange = (value) => {
+     const handleChange = (value) => {
         setInput(value);
+        setSelectedResult(null);
         fetchData(value);
     };
-
+     const fetchData = (value) => {
+        fetch(`https://dishdirectory.com/api/v1/listings?q=${encodeURIComponent(value)}`)
+        .then(response => response.json())
+        .then(data => {
+            setResults(data.data);
+        })
+        .catch(error =>{
+            console.log("Error fetching data:", error);
+        });
+     }
     return (
         <div className="inputWrapper">
             <input

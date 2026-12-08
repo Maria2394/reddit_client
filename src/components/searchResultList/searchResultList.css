@@ -1,11 +1,19 @@
-.resultsList {
+
+.resultsList{
     width: 100%;
     background-color: white;
     display: flex;
     flex-direction: column;
     box-shadow: 0px 0px 8px #137C3D;
-    border-radius: 10px;
-    margin-top: 1rem;
     max-height: 300px;
-    overflow-y: scroll;
+    padding-left: 10px;
+    
+}
+.resultItem{
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+.resultItem:hover{
+   cursor: pointer;
+   background-color:#FAC7DF; 
 }
