@@ -10,4 +10,4 @@ This project originally was supposed to be done using Reddit's API, but given th
 
     -Vite 8.4.1
 
-    -Redux 2.16.0
+    -Jest
