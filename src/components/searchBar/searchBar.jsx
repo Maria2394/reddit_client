@@ -14,6 +14,8 @@ export const SearchBar = ({ setResults, setSelectedResult }) => {
 
         if (trimmedValue) {
             fetchData(trimmedValue);
+        } else {
+            setResults([]);
         };
     };
      const fetchData = (value) => {
